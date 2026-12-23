@@ -28,9 +28,11 @@ one customer.
 - [Don't ship a feature that promises more than it does](patterns/honest-features.md)
 - [Let an AI assistant change your app's data, safely](patterns/ai-connector.md)
 - [Preview routes: see every screen without signing in](patterns/preview-routes.md)
+- [Google sign-in for an invite-only app](patterns/google-sign-in-invite-only.md)
 
 **Architecture**
 - [Private PWA on Next.js and Postgres with row-level security](architecture/private-pwa.md)
+- [Hosting: Vercel for the app, Supabase for the database and sign-in](architecture/hosting-vercel-supabase.md)
 
 **Skills**
 - [`mockups-first`](skills/mockups-first/SKILL.md): several mock-ups, the user picks, then build.

@@ -1,0 +1,82 @@
+# Hosting: Vercel for the app, Supabase for the database and sign-in
+
+A setup that is cheap to run, deploys on every push, and keeps the database's
+access rules in one place. Written for a Next.js app; most of it holds for any
+server-rendered framework.
+
+## Who does what
+
+| Piece | Where it runs | Notes |
+|---|---|---|
+| The web app | **Vercel**, connected to the GitHub repository | Every push to `main` deploys production; every other branch and pull request gets a preview deployment with its own URL. |
+| Database | **Supabase** Postgres | Row-level security on every table; schema changes are migration files in the repository. |
+| Sign-in | **Supabase Auth** | Google as the identity provider (see [the sign-in pattern](../patterns/google-sign-in-invite-only.md)); public sign-up turned off. |
+| Scheduled or admin jobs | Scripts run locally, or a scheduled function | They use the service-role key; never the browser. |
+
+Pick the Supabase region nearest the people who use the app, and put the Vercel
+functions in the same region (project settings), so each request is one short
+hop.
+
+## Keys and environment variables
+
+- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the project
+  URL and the anonymous key. Safe to be public: everything they can reach is
+  governed by row-level security.
+- `SUPABASE_SERVICE_ROLE_KEY`: **server only**. It bypasses row-level security.
+  Use it only for the few things that need an admin (creating an account for an
+  invited address, imports), never in code that a page or the browser can reach.
+- Set them in Vercel's project settings for Production and Preview (Preview
+  can point at a separate Supabase project so test data stays apart), and in
+  `.env.local` for development. Keep `.env.local` out of git and commit an
+  `.env.example` with the names and empty values.
+
+## The browser talks only to your own server
+
+All reads and writes go through the app's server (server components, route
+handlers, server actions), using a Supabase client that acts **as the signed-in
+user** (`@supabase/ssr`, session in HTTP-only cookies). The browser never calls
+Supabase directly. This means:
+
+- the Content-Security-Policy can say `connect-src 'self'`;
+- every query is still subject to row-level security, because the server acts
+  as the person, not as an admin;
+- one request proxy (Next.js middleware / `proxy.ts`) refreshes the session
+  cookie on every request and redirects signed-out visitors.
+
+## Deploying a change that touches the database
+
+Order matters when code reads a column that does not exist yet:
+
+1. Write the migration in `supabase/migrations/`, with row-level security,
+   explicit grants and an access test.
+2. Run the tests locally (they apply every migration to an embedded Postgres).
+3. **Apply the migration first:** `supabase link` once, then `supabase db push`.
+4. **Then push the code** to `main`; Vercel deploys it.
+
+Pushing the code first breaks every page that reads the new column until the
+migration lands. A change that only adds something unused can go in either
+order.
+
+## Caching and privacy
+
+- Signed-in pages carry private data: send `Cache-Control: private, no-store`
+  and render them per request (they also carry a CSP nonce).
+- Mark every page `noindex` (a `robots` meta tag and an `X-Robots-Tag` header).
+- Leave Vercel's analytics and speed insights off unless the people using the
+  app have agreed to them.
+- A service worker may keep an offline copy of a signed-in page; do not let it
+  cache a loading shell or a redirect as if it were the page.
+
+## Telling open apps a new version is out
+
+Expose the build id (on Vercel, the git commit SHA in
+`VERCEL_GIT_COMMIT_SHA`) from a small endpoint. The open app asks for it when it
+comes back to the screen and now and then, and offers "A new version is ready.
+Reload" when it differs. Never reload on its own: someone may be typing.
+
+## Check
+
+- A preview deployment of a branch signs in and loads (its URL is on the
+  sign-in allow-list).
+- The production site loads with the service-role key absent from every
+  client bundle (search the built `.next/static` for the key's start).

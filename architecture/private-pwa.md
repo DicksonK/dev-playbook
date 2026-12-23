@@ -36,4 +36,4 @@ low-trust audience ── read-only page ── column-listed views (RLS)
 - **Plain, small commits** with the requirement id in the message.
 - **Measure page weight** for the low-end page on every change to it.
 
-See the patterns folder for each part in detail.
+See [hosting](hosting-vercel-supabase.md) for where each part runs and how a change is deployed, [Google sign-in](../patterns/google-sign-in-invite-only.md) for sign-in and invites, and the patterns folder for the rest.
