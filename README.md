@@ -1,0 +1,43 @@
+# Dev playbook
+
+What worked, written down so the next project starts further ahead. Patterns,
+architecture notes and ready-to-use skills for AI coding agents, gathered from
+real projects and kept general: nothing here is about one app, one person or
+one customer.
+
+## What is here
+
+| Folder | What it holds |
+|---|---|
+| [`patterns/`](patterns/) | One lesson per file: the problem, what to do, what to avoid, how to check. |
+| [`architecture/`](architecture/) | Shapes of whole systems that worked, and why. |
+| [`skills/`](skills/) | Workflows written as [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills): copy a folder into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). |
+| [`templates/`](templates/) | Starting points for a new entry. |
+
+## Index
+
+**Patterns**
+- [Offline-first actions that are never lost](patterns/offline-first-queue.md)
+- [One rules module, many callers](patterns/one-rules-module.md)
+- [Two audiences, one database: enforce it in the database](patterns/split-audience-data.md)
+- [Times and time zones](patterns/time-zones.md)
+- [Strict CSP with a few inline scripts](patterns/csp-nonce-inline-scripts.md)
+- [Colour themes and dark mode with tokens](patterns/theme-tokens.md)
+- [A page-weight budget for slow devices](patterns/page-weight-budget.md)
+- [Designing for older and stressed users](patterns/accessible-for-everyone.md)
+- [Don't ship a feature that promises more than it does](patterns/honest-features.md)
+- [Let an AI assistant change your app's data, safely](patterns/ai-connector.md)
+- [Preview routes: see every screen without signing in](patterns/preview-routes.md)
+
+**Architecture**
+- [Private PWA on Next.js and Postgres with row-level security](architecture/private-pwa.md)
+
+**Skills**
+- [`mockups-first`](skills/mockups-first/SKILL.md): several mock-ups, the user picks, then build.
+- [`look-before-shipping`](skills/look-before-shipping/SKILL.md): screenshot every changed screen, phone and desktop, light and dark, before calling it done.
+- [`ship-in-small-steps`](skills/ship-in-small-steps/SKILL.md): one change, tested, recorded, committed and pushed at a time.
+
+## Adding to it
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one lesson per file, general
+enough for any project, and nothing private.

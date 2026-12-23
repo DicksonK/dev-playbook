@@ -1,0 +1,39 @@
+# Private PWA on Next.js and Postgres with row-level security
+
+A shape that worked for an invite-only app used by a small trusted group, plus a
+wider read-only audience, on phones that are often offline.
+
+## Pieces
+
+| Part | Choice | Why |
+|---|---|---|
+| App | Next.js App Router, server components, a few client components | Pages render on the server, so read-only pages need little JavaScript. |
+| Data and auth | Postgres with row-level security (Supabase) | Access rules live next to the data and are testable. |
+| Changes | Security-definer SQL functions, called from one rules module | One place for rules; the database has the last word. |
+| Offline | Service worker caches the main page; IndexedDB queue for actions | Works with no signal; nothing tapped is lost. |
+| Maps | MapLibre with a public tile host, loaded only where needed | No API key in the browser; light pages stay light. |
+| Assistant | MCP server script over the same rules module | Bulk edits and writing without a separate admin path. |
+| Security headers | Per-request nonce CSP from the request proxy, `noindex`, no third-party scripts | Private by default. |
+
+## Shape
+
+```
+browser ── pages (server components) ── rules module ── SQL functions ── tables (RLS)
+   │                                       ▲
+   ├─ IndexedDB queue ── /api/journal ─────┤
+   └─ service worker (offline copy)        │
+assistant ── MCP server script ────────────┘
+low-trust audience ── read-only page ── column-listed views (RLS)
+```
+
+## Practices that held up
+
+- **Migrations plus an access test suite** run against an embedded Postgres in
+  CI; a new table needs RLS, explicit grants and a test.
+- **Preview routes with `?now=`** for every screen, development only.
+- **A decisions log** (`docs/decisions.md`): what was decided, when, by whom,
+  and why. Agents read it before changing things.
+- **Plain, small commits** with the requirement id in the message.
+- **Measure page weight** for the low-end page on every change to it.
+
+See the patterns folder for each part in detail.
