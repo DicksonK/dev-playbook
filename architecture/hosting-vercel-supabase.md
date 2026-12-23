@@ -57,6 +57,24 @@ Pushing the code first breaks every page that reads the new column until the
 migration lands. A change that only adds something unused can go in either
 order.
 
+**Apps that keep data on the device** raise the stakes. If the new version sends
+a column the database lacks, every save to that table is refused and waits on the
+device. Nothing is lost if the queue keeps refused changes, but nothing arrives
+until the migration is applied, and other people see stale data. Also:
+
+- Old versions stay open for days, so a migration must suit **both the old and
+  the new app**: add columns that are nullable or have a default, and do not
+  rename or drop one until no old version is left.
+- Say in the change's notes what will wait if the migration is late.
+
+## Static apps
+
+Without a server of your own, the browser calls Supabase directly, so the section
+above on the browser talking only to your server does not apply. See
+[local-first app](local-first-spa.md). On Vercel it needs a rewrite of all paths
+to `/index.html`, the security headers set in the project's configuration, and
+the Supabase address in the policy's `connect-src`.
+
 ## Caching and privacy
 
 - Signed-in pages carry private data: send `Cache-Control: private, no-store`

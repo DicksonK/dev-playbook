@@ -110,6 +110,32 @@ If the service worker itself changed, `update()` fetches it first, and with
 `skipWaiting()` + `clients.claim()` in the worker the reload is served by the
 new one. Anything waiting in an offline queue (IndexedDB) survives the reload.
 
+## Static apps: let the service worker tell you
+
+An app served as static files with a precaching service worker needs no version
+endpoint: a new release *is* a new service worker. With `vite-plugin-pwa`, set
+`registerType: "prompt"`, so the new version downloads and then waits:
+
+```tsx
+const { needRefresh: [ready], updateServiceWorker } = useRegisterSW({
+  onRegisteredSW(_url, registration) {
+    if (!registration) return;
+    const ask = () => { if (navigator.onLine) registration.update().catch(() => {}); };
+    setInterval(ask, 60 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") ask();
+    });
+  },
+});
+// The same bar; its button calls updateServiceWorker(true)
+```
+
+- The bar shows only once the new files are **on the device**, so Reload is quick.
+- Do not call `skipWaiting()` yourself here: the button does it. Taking over
+  early can leave an open page asking for files that are gone.
+- The checks matter. Without them, an installed app can keep running its old copy
+  until it is fully closed.
+
 ## Also
 
 - Show the version (the first 7 characters of the build id) somewhere quiet,

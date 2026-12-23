@@ -33,6 +33,13 @@ one customer.
 - [Let an AI assistant change your app's data, safely](patterns/ai-connector.md)
 - [Preview routes: see every screen without signing in](patterns/preview-routes.md)
 - [Google sign-in for an invite-only app](patterns/google-sign-in-invite-only.md)
+- [Two-way sync for records people edit](patterns/two-way-sync.md)
+- [Capture automatically, count only after review](patterns/capture-then-review.md)
+- [Let a phone automation post to your app, safely](patterns/device-key-endpoint.md)
+- [An undo that checks before it restores](patterns/undo-that-checks.md)
+- [Store where a number came from: estimates and actuals](patterns/estimates-and-actuals.md)
+- [Match two lists: sure, possible, left over](patterns/matching-two-lists.md)
+- [An import you can run again](patterns/rerunnable-import.md)
 
 **Design**
 - [The "new version is ready" update banner](design/update-banner.md)
@@ -40,9 +47,13 @@ one customer.
 - [A route line where "now" is always in view](design/route-line.md)
 - [One markup, two layouts: cards on a phone, one band on a computer](design/one-markup-two-layouts.md)
 - [Alternatives on a map, lettered to match the list](design/options-on-map.md)
+- [Pull to see the sync status, pull further to sync](design/pull-to-show-status.md)
+- [A detail panel that floats over a full-width table](design/floating-detail-panel.md)
+- [Motion that says what just happened](design/motion-that-explains.md)
 
 **Architecture**
 - [Private PWA on Next.js and Postgres with row-level security](architecture/private-pwa.md)
+- [Local-first app: static files, a database on the device, no app server](architecture/local-first-spa.md)
 - [Hosting: Vercel for the app, Supabase for the database and sign-in](architecture/hosting-vercel-supabase.md)
 
 **Skills**

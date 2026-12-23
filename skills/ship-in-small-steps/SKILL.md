@@ -16,3 +16,18 @@ description: Use when finishing a change in a project the user ships often. Test
    then push.
 6. **Report** the commit, what was checked, and anything left to do (restart a
    connector, apply a migration).
+
+## When the feature is big
+
+1. **Split it into batches** that are each useful alone, easiest first. Agree the
+   whole design once, then the look of each batch before building it.
+2. **Within a batch, build the sums first** as tested functions, then the screens.
+3. **Review each batch before starting the next,** with fresh eyes, on invented
+   data that behaves like the real thing: uneven dates, refunds, missing values,
+   a busy month, an empty one. Tidy samples hide wrong rules.
+4. **Check that figures agree across screens.** The same total worked out in two
+   places is where mistakes show.
+5. **Fix what the review found in its own commit,** and record any rule that
+   changed because of it.
+6. **Do not show unfinished parts as working.** Mark them "coming soon" or leave
+   them out.
