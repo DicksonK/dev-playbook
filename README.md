@@ -5,11 +5,15 @@ architecture notes and ready-to-use skills for AI coding agents, gathered from
 real projects and kept general: nothing here is about one app, one person or
 one customer.
 
+> **Adding something?** Read [AGENTS.md](AGENTS.md) first: it is the checklist
+> for agents and people coming from other projects.
+
 ## What is here
 
 | Folder | What it holds |
 |---|---|
 | [`patterns/`](patterns/) | One lesson per file: the problem, what to do, what to avoid, how to check. |
+| [`design/`](design/) | Interface elements that worked, in enough detail to rebuild them. |
 | [`architecture/`](architecture/) | Shapes of whole systems that worked, and why. |
 | [`skills/`](skills/) | Workflows written as [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills): copy a folder into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). |
 | [`templates/`](templates/) | Starting points for a new entry. |
@@ -29,6 +33,13 @@ one customer.
 - [Let an AI assistant change your app's data, safely](patterns/ai-connector.md)
 - [Preview routes: see every screen without signing in](patterns/preview-routes.md)
 - [Google sign-in for an invite-only app](patterns/google-sign-in-invite-only.md)
+
+**Design**
+- [The "new version is ready" update banner](design/update-banner.md)
+- [Hold, then send: an undo for one-tap actions](design/hold-then-send.md)
+- [A route line where "now" is always in view](design/route-line.md)
+- [One markup, two layouts: cards on a phone, one band on a computer](design/one-markup-two-layouts.md)
+- [Alternatives on a map, lettered to match the list](design/options-on-map.md)
 
 **Architecture**
 - [Private PWA on Next.js and Postgres with row-level security](architecture/private-pwa.md)

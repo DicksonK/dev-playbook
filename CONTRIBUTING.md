@@ -19,6 +19,7 @@ on any project may add to it.
 
 - A lesson about one problem: a file in `patterns/`, from
   [`templates/pattern.md`](templates/pattern.md).
+- An interface element, in enough detail to rebuild it: a file in `design/`.
 - The shape of a whole system: a file in `architecture/`.
 - A repeatable workflow an agent should follow: a folder in `skills/` with a
   `SKILL.md` (front matter with `name` and `description`, then the steps), from
