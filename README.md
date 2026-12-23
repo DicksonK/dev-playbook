@@ -35,6 +35,8 @@ one customer.
 - [Google sign-in for an invite-only app](patterns/google-sign-in-invite-only.md)
 - [Redirect after sign-in: parse the address, don't pattern-match it](patterns/safe-redirect-after-sign-in.md)
 - [Removing someone closes every way back in](patterns/removing-access.md)
+- [A switched-off feature must refuse, not only hide](patterns/switched-off-means-refused.md)
+- [Check who is asking before doing work for them](patterns/check-access-before-work.md)
 - [Two-way sync for records people edit](patterns/two-way-sync.md)
 - [Capture automatically, count only after review](patterns/capture-then-review.md)
 - [Let a phone automation post to your app, safely](patterns/device-key-endpoint.md)

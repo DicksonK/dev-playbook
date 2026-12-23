@@ -10,6 +10,16 @@ description: Use when finishing a change in a project the user ships often. Test
    decided: what, when, who asked, and why.
 3. **Check what changed:** `git status` and the diff. Stage **only your own
    files**; leave the user's unrelated work alone.
+   - **Another session or person may be working in the same folder.** A file
+     you changed can hold their edits too, and those edits may need new files
+     of theirs that you are not committing. Read the staged diff of every
+     shared file. Commit only your lines when theirs are unfinished.
+   - **Build and test the commit, not the folder.** The folder has files the
+     commit lacks. Check out the commit in a temporary worktree
+     (`git worktree add /tmp/check <sha>`), run the type check, tests and
+     build there, then remove it. A build that passes locally and fails on the
+     host is usually this.
+   - Better still, give each parallel session its own worktree from the start.
 4. **Commit** with a message that says what changed for the user, and why.
 5. **Push only when asked.** If a database migration is part of the change and
    the code reads the new columns, ask for the migration to be applied first,
