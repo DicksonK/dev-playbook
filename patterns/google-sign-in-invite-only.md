@@ -35,9 +35,11 @@ uninvited Google account is simply turned away.
 - **URL configuration:**
   - *Site URL:* the production address.
   - *Redirect URLs (allow-list):* `https://<your-site>/auth/callback`,
-    `http://localhost:3000/auth/callback`, and a pattern for preview
-    deployments (for example `https://*-<your-team>.vercel.app/auth/callback`).
+    `http://localhost:3000/auth/callback`, and the preview addresses you use.
     A redirect to anything not on the list falls back to the Site URL.
+  - Be careful with wildcards on a shared domain such as `*.vercel.app`:
+    anyone who can get a matching subdomain there could receive sign-in codes
+    from a flow they started. Prefer exact addresses, or a domain you own.
 - **Multi-factor:** turn on TOTP if admins will need a second step (below).
 
 ## 3. The app: two routes
@@ -102,8 +104,10 @@ hasn't been invited. Sign in with the address your invite went to."
   request. Do not trust `getSession()` alone on the server.
 - Signed-out API calls get a `401` (an offline queue needs to hear "signed
   out"), and signed-out page visits a redirect to `/sign-in`.
-- After sign-in, only follow a `next` path that starts with a single `/`
-  (no `//`, no backslash), so the redirect cannot leave the site.
+- After sign-in, follow a `next` address only after **parsing** it and
+  checking it stays on this site. A "starts with one `/`, no `//`, no
+  backslash" check is not enough: a tab or newline slips past it. See
+  [Redirect after sign-in](safe-redirect-after-sign-in.md).
 
 ## 6. A second step for admins
 
@@ -128,6 +132,8 @@ happens.
 - An invited address signs in and lands in the app; an uninvited Google account
   gets the "not invited" message; an expired invite does too.
 - Sign-in works on localhost, a preview deployment and production.
-- Removing someone signs them out on their next request.
+- Removing someone signs them out on their next request, and an invite still
+  open for them is withdrawn. See
+  [Removing someone closes every way back in](removing-access.md).
 - An admin action without the second step is refused by the database, not just
   hidden.

@@ -33,6 +33,8 @@ one customer.
 - [Let an AI assistant change your app's data, safely](patterns/ai-connector.md)
 - [Preview routes: see every screen without signing in](patterns/preview-routes.md)
 - [Google sign-in for an invite-only app](patterns/google-sign-in-invite-only.md)
+- [Redirect after sign-in: parse the address, don't pattern-match it](patterns/safe-redirect-after-sign-in.md)
+- [Removing someone closes every way back in](patterns/removing-access.md)
 - [Two-way sync for records people edit](patterns/two-way-sync.md)
 - [Capture automatically, count only after review](patterns/capture-then-review.md)
 - [Let a phone automation post to your app, safely](patterns/device-key-endpoint.md)
@@ -60,6 +62,7 @@ one customer.
 - [`mockups-first`](skills/mockups-first/SKILL.md): several mock-ups, the user picks, then build.
 - [`look-before-shipping`](skills/look-before-shipping/SKILL.md): screenshot every changed screen, phone and desktop, light and dark, before calling it done.
 - [`ship-in-small-steps`](skills/ship-in-small-steps/SKILL.md): one change, tested, recorded, committed and pushed at a time.
+- [`security-scan`](skills/security-scan/SKILL.md): dependencies, secrets in history, live headers and a parallel review of database rules and server code, each finding verified before it is reported.
 - [Skills from others worth installing](skills/from-others.md): Superpowers, Grill me, Socratic, Frontend design, Impeccable, Taste and UI UX Pro Max, linked with when to use each, which ones interview you, and how they fit together.
 
 ## Adding to it
