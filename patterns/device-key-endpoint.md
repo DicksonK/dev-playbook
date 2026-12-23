@@ -27,6 +27,9 @@ and it may send the same thing twice.
   Remove a line only when its answer was one of the settled words. The next
   event that gets through sends the older ones too.
 - **Let the owner turn a key off** in the app. Off is final: make a new key.
+- **If a script builds the device's setup file, the key is inside it.** Write
+  it outside the repository, readable by the owner only (folder `700`, files
+  `600`), and ignore its extension in git anyway.
 
 ## Avoid
 
@@ -41,5 +44,6 @@ and it may send the same thing twice.
 - Tests against the real migrations: a good event adds one record, the same
   event twice adds one, a wrong and a retired key get the same refusal, and the
   key's hash cannot be read back.
+- `git check-ignore -v sample.<ext>` names the rule that keeps setup files out.
 - Turn on flight mode, trigger two events, turn it off, trigger a third: three
   records arrive, once each.

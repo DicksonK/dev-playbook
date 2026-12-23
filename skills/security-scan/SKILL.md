@@ -9,12 +9,20 @@ Change nothing during the scan. Report first; fix only what the person picks.
 
 1. **Dependencies.** Run the package manager's audit (`npm audit`, and
    `npm audit --omit=dev` for what ships). Note the count of known issues.
+   Sort each one by where the code runs: shipped to users, build only, or a
+   local script run by hand on your own files. Read the version the audit's
+   fix would install: it is sometimes an old major release, a downgrade. Then
+   don't run `npm audit fix`; wait for an upstream fix or drop the package.
 2. **Secrets in history.** Search every commit, not just the working tree:
    `git log --all -p | grep -E -o '<key patterns>' | sort | uniq -c`. Use
    patterns for JWTs (`eyJ...\.eyJ...`), provider keys (`sk-`, `AIza`,
    `GOCSPX-`, `ghp_`, `sb_secret_`), private key headers and your database host.
    Check that `.env*` (except the example) and private data folders were never
    committed: `git log --all --name-only --pretty=format: | sort -u | grep ...`.
+   List the files your own scripts write with a key inside (a device's setup
+   file, an exported config). Their extension should be ignored, not only
+   their usual folder, since a script may be pointed at the repository:
+   `git check-ignore -v some/path/sample.<ext>`.
 3. **Private data copied into code.** If the project keeps real data in an
    ignored folder, take its distinctive lines and look for them in tracked
    files. Print only file names and counts, then look at each match yourself.
@@ -34,7 +42,9 @@ Change nothing during the scan. Report first; fix only what the person picks.
      server action (authentication, authorisation, input validation, CSRF),
      the service-role key's reach, redirects after sign-in, SSRF in server
      fetches, `dangerouslySetInnerHTML`, offline caches after sign-out, and
-     what is logged.
+     what is logged. If there is an AI connector: which text written by
+     outsiders (a merchant name, an email subject) reaches it through read
+     tools, and what its write tools could change if that text gives orders.
    Ask for findings ranked by severity, each with file and line, the concrete
    scenario and a fix, plus a short list of what was checked and sound.
 6. **Verify before reporting.** Re-read the code for each medium or higher

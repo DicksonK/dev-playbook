@@ -27,6 +27,10 @@ Done carelessly it bypasses the app's rules.
   someone confirms it in the app.
 - **Record who made each change** (a person or the assistant) and show it in the
   app, so its work can be told apart later.
+- **Treat text from outsiders as data, not orders.** A field someone else wrote,
+  such as a merchant name in a payment notification, reaches the assistant
+  through read tools and can carry instructions. Keep each write tool narrow,
+  keep what it adds pending, and leave the client asking before each write.
 - **Refuse what you have not built for,** such as an unsupported currency, and
   change nothing.
 
