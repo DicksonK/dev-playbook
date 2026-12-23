@@ -50,12 +50,21 @@ Order matters when code reads a column that does not exist yet:
 1. Write the migration in `supabase/migrations/`, with row-level security,
    explicit grants and an access test.
 2. Run the tests locally (they apply every migration to an embedded Postgres).
-3. **Apply the migration first:** `supabase link` once, then `supabase db push`.
+3. **Apply the migration first:** `supabase link` once, then
+   `supabase db push --remote --dry-run` to see what would run, then
+   `supabase db push --remote`.
 4. **Then push the code** to `main`; Vercel deploys it.
 
 Pushing the code first breaks every page that reads the new column until the
 migration lands. A change that only adds something unused can go in either
 order.
+
+**`--remote` is what reaches the hosted database.** From version 3 of the
+Supabase CLI, `supabase db push` on its own updates the local database in Docker,
+so production stays unchanged. Leave `--remote` off only when local is what you
+mean. Version 2 was the other way round: plain `db push` went to the linked
+project, and `--local` chose Docker. Check with `supabase --version`. To see what
+the hosted database has, run `supabase migration list --remote`.
 
 **Apps that keep data on the device** raise the stakes. If the new version sends
 a column the database lacks, every save to that table is refused and waits on the
