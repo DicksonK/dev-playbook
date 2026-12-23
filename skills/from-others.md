@@ -7,11 +7,11 @@ the current install command.
 | Skill | Source | Licence | Reach for it when |
 |---|---|---|---|
 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | Planning, debugging, test-driven work, checking before calling something done. |
-| Grill me | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/productivity/grill-me`) | See repo | A plan has many open decisions and you want them settled before building. |
-| Socratic | [neurofoo/agent-skills](https://github.com/neurofoo/agent-skills) (`socratic`); install the collection with `npx skills add neurofoo/agent-skills` | See repo | You want your reasoning questioned, not a plan settled: a decision, a strategy, an argument, code or not. |
+| Grill me | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/productivity/grill-me`) | MIT | A plan has many open decisions and you want them settled before building. |
+| Socratic | [neurofoo/agent-skills](https://github.com/neurofoo/agent-skills) (`socratic`); install the collection with `npx skills add neurofoo/agent-skills` | MIT | You want your reasoning questioned, not a plan settled: a decision, a strategy, an argument, code or not. |
 | Frontend design | Anthropic, in [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (`plugins/frontend-design`); install with `/plugin install frontend-design@claude-plugins-official` | Apache 2.0 | Building or reshaping a UI and you want a clear aesthetic direction and type choices instead of templated defaults. A light first step. |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | Apache 2.0 | Designing, critiquing, auditing or polishing a frontend. |
-| Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | See repo | A page has to look distinctive rather than generic: landing pages, portfolios, product pages. |
+| Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | MIT | A page has to look distinctive rather than generic: landing pages, portfolios, product pages. |
 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | You need grounded choices: palettes, font pairings, UX guidelines, chart types, stack-specific advice. |
 
 ## Skills that interview you

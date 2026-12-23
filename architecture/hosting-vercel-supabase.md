@@ -98,3 +98,6 @@ Reload" when it differs. Never reload on its own: someone may be typing.
   sign-in allow-list).
 - The production site loads with the service-role key absent from every
   client bundle (search the built `.next/static` for the key's start).
+
+See also [the update banner](../design/update-banner.md), for apps left open
+across a deploy, and the [`security-scan` skill](../skills/security-scan/SKILL.md).

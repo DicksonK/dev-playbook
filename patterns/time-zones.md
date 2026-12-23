@@ -11,8 +11,9 @@ in their own zone. Mixed-up times cause missed flights and worried families.
   Always write the zone abbreviation.
 - A day belongs to **the place's date**, not the server's. Work out "today" from
   where the group is.
-- Expect **missing and doubled dates.** Crossing the date line eastwards can skip
-  a calendar day entirely; say so in words ("there is no Saturday for them").
+- Expect **missing and doubled dates.** Crossing the date line westwards (Los
+  Angeles to Tokyo) can skip a calendar day entirely; eastwards, a date can
+  happen twice. Say so in words ("there is no Saturday for them").
 - Put the clock behind a seam: every page takes `now`, and a preview or test can
   pass any instant (`?now=2030-05-10T14:00:00Z`).
 

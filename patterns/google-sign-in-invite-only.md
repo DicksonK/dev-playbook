@@ -54,26 +54,29 @@ const { data, error } = await supabase.auth.signInWithOAuth({
     queryParams: { prompt: "select_account" }, // phones are often signed in to several accounts
   },
 });
-return NextResponse.redirect(error || !data.url ? "/sign-in?problem=google" : data.url);
+const failed = new URL("/sign-in?problem=google", request.nextUrl.origin);
+return NextResponse.redirect(error || !data.url ? failed : data.url);
 ```
 
 Build `redirectTo` from the request's own origin, so the same code works on
-localhost, previews and production.
+localhost, previews and production. `NextResponse.redirect` needs a full address
+too: a bare `"/sign-in"` throws "Please use only absolute URLs".
 
 **Return** (`/auth/callback`, a route handler):
 
 ```ts
+const { searchParams, origin } = request.nextUrl;
 const code = searchParams.get("code");
 if (!code) {
   // Supabase reports refusals here; "signup_disabled" means this Google
   // address was never invited.
   const problem = searchParams.get("error_code") === "signup_disabled" ? "not-invited" : "google";
-  return NextResponse.redirect(`/sign-in?problem=${problem}`);
+  return NextResponse.redirect(new URL(`/sign-in?problem=${problem}`, origin));
 }
 const { error } = await supabase.auth.exchangeCodeForSession(code);
-if (error) return NextResponse.redirect("/sign-in?problem=google");
+if (error) return NextResponse.redirect(new URL("/sign-in?problem=google", origin));
 await supabase.rpc("claim_invites"); // turn open invites for this address into memberships
-return NextResponse.redirect("/");
+return NextResponse.redirect(new URL("/", origin));
 ```
 
 Show each problem in plain words on the sign-in page: "That Google account

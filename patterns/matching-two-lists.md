@@ -38,3 +38,6 @@ use on real lists.*
 - A table of cases: two identical amounts on one day, one off by a cent, one just
   outside the dates, a split, a merge, a refund, a repeated line number.
 - Every input appears exactly once in the output.
+
+See also [capture, then review](capture-then-review.md) and
+[an import you can run again](rerunnable-import.md).

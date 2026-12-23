@@ -21,7 +21,8 @@ is sent, see [hold, then send](../design/hold-then-send.md).
 - **Undo through the normal save path,** so it syncs like any other edit.
 - **Put Undo where the thing was:** a line in place of the card that left. Use a
   short message only when the whole screen has changed.
-- After an undo, briefly highlight the row that came back.
+- After an undo, briefly highlight the row that came back
+  ([motion that explains](../design/motion-that-explains.md)).
 
 ```ts
 async function undo(before: Item, after: Item) {

@@ -46,3 +46,6 @@ picked, and leaves too little room on a tablet.
 
 - Tablet and desktop widths: the panel fits, and the last row can be reached.
 - Keyboard only: open, step, close, carry on from the same row.
+
+For a summary page rather than a table, see
+[one markup, two layouts](one-markup-two-layouts.md).

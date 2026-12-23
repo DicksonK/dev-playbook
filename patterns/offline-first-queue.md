@@ -17,12 +17,17 @@ trust the app.
   a pure function that follows the same rules as the server (a "twin" of the
   server function, tested against the same cases).
 - **Resolve conflicts by when it happened, not when it arrived.** The later
-  action wins; an older one arriving late changes nothing.
+  action wins; an older one arriving late changes nothing. This suits actions
+  (a check-in, "done"). For whole records people edit, use
+  [two-way sync](two-way-sync.md).
+- **Know that "when it happened" is the device's clock.** A phone set an hour
+  fast wins clashes it should lose. Keep the server's time beside it, so a wrong
+  clock can be spotted.
 - **Say plainly what is waiting:** "saved on this phone, not sent yet", and a
   count of what is still queued.
 - **Give a short undo.** Hold an everyday action a few seconds before sending, so
-  a slip of the thumb can be taken back.
-
+  a slip of the thumb can be taken back. See
+  [hold, then send](../design/hold-then-send.md).
 - **Keep a half-typed form too.** Phones close apps in the background. Save the
   draft on the device as it is typed, and offer it back for some hours ("Picked
   up where you left off", with "Start again"). Clear it on save and on sign-out,
@@ -36,7 +41,6 @@ trust the app.
 
 - Reading every failed session check as "signed out". Offline, a timeout, a 408,
   a 429 or a 5xx is a connection problem.
-
 - Optimistic UI with no queue behind it: it looks sent and is gone on reload.
 - A queue that keeps retrying a request the server refused: tell the person
   once, why, and drop it.

@@ -27,7 +27,9 @@ anyone, forever.
 7. **Scan before committing.** Search your diff for names, emails, domains,
    account ids, keys and anything from your project. For example:
    `git diff --cached | grep -inE "@|https?://|key|token|secret|<your project's words>"`
-   and read every hit.
+   and read every hit. Then run `python3 scripts/check.py`, which looks for
+   emails, keys, broken links and entries missing from the index. GitHub runs it
+   too, but only after a push, when it is too late to keep something private.
 8. **Commit as the repository's no-reply identity.** This clone's git config
    should use the GitHub no-reply address, never a personal email. Check with
    `git config user.email` before committing.

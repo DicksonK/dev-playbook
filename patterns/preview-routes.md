@@ -21,3 +21,6 @@ to look at and hard to test: "what does it show at 3 pm on day 2, mid-flight?"
 
 - Screenshots from preview routes are part of every UI change (see the
   `look-before-shipping` skill).
+
+The `now` in these routes is the same seam as in
+[times and time zones](time-zones.md).

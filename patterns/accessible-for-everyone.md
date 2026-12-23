@@ -23,3 +23,6 @@ screen in the sun.
 
 - Look at every changed screen on a phone width, a desktop width, light and dark
   (see the `look-before-shipping` skill).
+
+See also [themes and high contrast](theme-tokens.md) and
+[a page-weight budget](page-weight-budget.md).

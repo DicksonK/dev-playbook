@@ -37,3 +37,7 @@ people made in the new app since the first.
 - Run it twice: the second run adds nothing.
 - Edit one imported record and delete another in the app, then run again: both
   stay as you left them.
+
+To compare against a list with no shared ids, see
+[match two lists](matching-two-lists.md). For converted amounts, see
+[estimates and actuals](estimates-and-actuals.md).

@@ -37,3 +37,6 @@ answered at a glance, with the previous stop for context.
 
 - A short journey fits with no scroll. A long one opens with the current stop
   second, with scripts blocked as well as with them.
+
+See also [alternatives on a map](options-on-map.md) and
+[times and time zones](../patterns/time-zones.md).

@@ -26,7 +26,8 @@ the same record at once.
   the server may cap the page size.
 - **Nothing waiting for a row? Take the server's copy,** whatever the clocks
   say. Compare times only when a local edit is waiting, and tell the person when
-  their edit was replaced.
+  their edit was replaced
+  ([where to show it](../design/pull-to-show-status.md)).
 - **Do not let one bad row block the rest.** When a batch is refused, send its
   rows one by one, keep the failures with their reasons, and carry on.
 - **Clear only the outbox items you read at the start of the push,** so an edit
@@ -43,6 +44,15 @@ This is last-write-wins on whole rows. An edit that reaches the server between
 your pull and your push can still be overwritten. That is a fair trade for a
 handful of people; for many editors, check a version on the server or merge by
 field.
+
+**A wrong phone clock can pick the wrong winner.** The server's copy carries the
+server's time, but a waiting edit carries only the device's. A phone set fast
+wins clashes it should lose, and a slow one loses clashes it should win. Checking
+a version on the server avoids this, because no clock is compared.
+
+For actions rather than records (a check-in, "done"), use
+[the queue's rule](offline-first-queue.md): the one that happened later wins. It
+has the same weakness.
 
 ## Check
 

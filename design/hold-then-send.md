@@ -29,10 +29,14 @@ Holding for a moment gives a free undo with no confirmation dialog.
 - Keep the held item in the same queue as everything else; the hold is only a
   delay on sending, not a separate store.
 - An action that must reach people at once should not be held. (Better still,
-  ask whether the app can really deliver it at once; see "honest features".)
+  ask whether the app can really deliver it at once; see
+  [honest features](../patterns/honest-features.md).)
 
 ## Check
 
 - Tap then Undo: nothing reaches the server.
 - Tap with no signal, then go online: it arrives once, with the time it was
   tapped.
+
+To take back something already saved or sent, see
+[an undo that checks](../patterns/undo-that-checks.md).

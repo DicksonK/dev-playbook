@@ -13,7 +13,7 @@ edit records all day, often with no signal.
 | Server | Postgres with row-level security (Supabase), called from the browser | The access rules are the back end. |
 | Automations | Narrow SQL functions with a key per device | See [device keys](../patterns/device-key-endpoint.md). |
 | Assistant | A local MCP server that reuses the app's modules | See [AI connector](../patterns/ai-connector.md). |
-| Hosting | Any static host | A rewrite to `index.html`, and security headers. |
+| Hosting | Any static host | A rewrite to `index.html`, and security headers. Tell people about [new versions](../design/update-banner.md#static-apps-let-the-service-worker-tell-you). |
 
 ## Shape
 

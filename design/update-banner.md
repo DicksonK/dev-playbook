@@ -9,7 +9,16 @@ People keep a web app or installed PWA open for days. Without this, a phone can
 run last week's code against this week's server, and bug fixes never reach the
 people who need them. The bar fixes that without ever interrupting anyone.
 
-## How it works
+## Which setup do you have?
+
+The two need opposite service worker settings, so follow only one:
+
+| Your app | How it learns of a new version | `skipWaiting()` |
+|---|---|---|
+| Pages come from a server | It asks a version endpoint (next section) | Call it in the worker, so the reload gets the new one |
+| Static files, precached by the worker | [The service worker says so](#static-apps-let-the-service-worker-tell-you) | Never call it yourself; the Reload button does |
+
+## Server-rendered apps: ask the server
 
 ```
 build ──► every page carries its build id (baked in at build time)
@@ -131,7 +140,7 @@ const { needRefresh: [ready], updateServiceWorker } = useRegisterSW({
 ```
 
 - The bar shows only once the new files are **on the device**, so Reload is quick.
-- Do not call `skipWaiting()` yourself here: the button does it. Taking over
+- Do not call `skipWaiting()` yourself here, unlike in section 6: the button does it. Taking over
   early can leave an open page asking for files that are gone.
 - The checks matter. Without them, an installed app can keep running its old copy
   until it is fully closed.

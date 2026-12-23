@@ -15,7 +15,7 @@ one customer.
 | [`patterns/`](patterns/) | One lesson per file: the problem, what to do, what to avoid, how to check. |
 | [`design/`](design/) | Interface elements that worked, in enough detail to rebuild them. |
 | [`architecture/`](architecture/) | Shapes of whole systems that worked, and why. |
-| [`skills/`](skills/) | Workflows written as [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills): copy a folder into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). |
+| [`skills/`](skills/) | Workflows written as [Claude Code skills](https://code.claude.com/docs/en/skills): copy a folder into `.claude/skills/` (one project) or `~/.claude/skills/` (every project). |
 | [`templates/`](templates/) | Starting points for a new entry. |
 
 ## Index
@@ -69,3 +69,9 @@ one customer.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: one lesson per file, general
 enough for any project, and nothing private.
+
+## Licence
+
+[MIT](LICENSE): use, change and share anything here, and keep the licence notice.
+The skills linked in [Skills from others](skills/from-others.md) have their own
+licences.
