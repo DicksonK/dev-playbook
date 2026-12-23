@@ -10,9 +10,15 @@ description: Use after changing anything a user sees, before saying it is done. 
 2. **Script the browser** (Playwright works well) to open each changed screen at
    390×844 and at about 1280×900, with `colorScheme: "light"` and `"dark"`, and
    to tap into the states that matter (a card opened, a tab switched).
+   When the layout changes with the screen, add the sizes where it breaks: a
+   small phone (375×667, and 320 wide), a phone on its side (844×390), a
+   tablet upright (820×1180) and a big screen (1440 wide).
 3. **Measure as well as look:** check that the page is no wider than the screen,
    that scrolling boxes start where intended, and that the console has no
-   errors.
+   errors. With fixed bars, compare `getBoundingClientRect()` of the last
+   button and the bar: a few pixels of overlap is easy to miss by eye. For
+   anything that changes on scroll, scroll slowly back and forth across the
+   point where it changes and watch for flicker.
 4. **Read every screenshot.** Look for text running into other text, words cut at
    edges, bad line breaks, empty gaps, tiny or faint text, things hidden under
    other things, and colours that fail in dark mode.

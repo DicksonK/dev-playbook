@@ -54,6 +54,8 @@ one customer.
 - [Pull to see the sync status, pull further to sync](design/pull-to-show-status.md)
 - [A detail panel that floats over a full-width table](design/floating-detail-panel.md)
 - [Motion that says what just happened](design/motion-that-explains.md)
+- [One bar for getting around: bottom on a phone, side rail on a bigger screen](design/bottom-bar-and-side-rail.md)
+- [Don't shrink a sticky header: float a compact one over it](design/floating-compact-header.md)
 
 **Architecture**
 - [Private PWA on Next.js and Postgres with row-level security](architecture/private-pwa.md)

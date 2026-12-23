@@ -32,6 +32,15 @@ so the same three parts sit side by side in one bordered band.
 `display: contents` lets the inner card's children become direct grid items on
 wide screens, while on phones they stay inside their card.
 
+## In an app with a side column
+
+The same idea scales to a whole app screen: on a phone the parts stack in
+reading order; from a tablet width the plan runs down one side and a map or
+detail fills the other. Keep the phone's order as the source order and let
+CSS place the parts. Move only what must stay in view (the open item, the main
+action) into the side column, and do that in code with `matchMedia` after the
+page loads, so the first paint on a phone is unchanged.
+
 ## Where it helps
 
 - Pages that must stay light (no client code), such as a read-only page for a
