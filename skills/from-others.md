@@ -8,6 +8,7 @@ the current install command.
 |---|---|---|---|
 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | Planning, debugging, test-driven work, checking before calling something done. |
 | Grill me | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/productivity/grill-me`) | See repo | A plan has many open decisions and you want them settled before building. |
+| Frontend design | Anthropic, in [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (`plugins/frontend-design`); install with `/plugin install frontend-design@claude-plugins-official` | Apache 2.0 | Building or reshaping a UI and you want a clear aesthetic direction and type choices instead of templated defaults. A light first step. |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | Apache 2.0 | Designing, critiquing, auditing or polishing a frontend. |
 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | See repo | A page has to look distinctive rather than generic: landing pages, portfolios, product pages. |
 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | You need grounded choices: palettes, font pairings, UX guidelines, chart types, stack-specific advice. |
@@ -16,8 +17,9 @@ the current install command.
 
 1. **Settle the plan.** Run Grill me on the idea, or Superpowers' brainstorming
    and plan-writing skills, until the open decisions are answered.
-2. **Find a direction.** For visual work, use Impeccable, Taste or UI UX Pro Max
-   to shape options, then this playbook's
+2. **Find a direction.** For visual work, use Frontend design for a light
+   steer, or Impeccable, Taste or UI UX Pro Max for a fuller one, to shape
+   options, then this playbook's
    [`mockups-first`](mockups-first/SKILL.md) to show several and let the person
    pick.
 3. **Build in small, tested steps.** Superpowers' test-driven development skill
@@ -29,8 +31,8 @@ the current install command.
 
 ## Notes from using them
 
-- **Pick one design skill per piece of work.** Impeccable, Taste and UI UX Pro
-  Max each bring a point of view; mixing them on one screen pulls it in
+- **Pick one design skill per piece of work.** Frontend design, Impeccable,
+  Taste and UI UX Pro Max each bring a point of view; mixing them on one screen pulls it in
   different directions.
 - **Design skills serve the brief, not the other way round.** An app with an
   established look (colours, fonts, components) should keep it; use the skill

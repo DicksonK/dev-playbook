@@ -36,7 +36,7 @@ one customer.
 - [`mockups-first`](skills/mockups-first/SKILL.md): several mock-ups, the user picks, then build.
 - [`look-before-shipping`](skills/look-before-shipping/SKILL.md): screenshot every changed screen, phone and desktop, light and dark, before calling it done.
 - [`ship-in-small-steps`](skills/ship-in-small-steps/SKILL.md): one change, tested, recorded, committed and pushed at a time.
-- [Skills from others worth installing](skills/from-others.md): Superpowers, Grill me, Impeccable, Taste and UI UX Pro Max, linked with when to use each and how they fit together.
+- [Skills from others worth installing](skills/from-others.md): Superpowers, Grill me, Frontend design, Impeccable, Taste and UI UX Pro Max, linked with when to use each and how they fit together.
 
 ## Adding to it
 
