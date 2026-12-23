@@ -8,15 +8,30 @@ the current install command.
 |---|---|---|---|
 | Superpowers | [obra/superpowers](https://github.com/obra/superpowers) | MIT | Planning, debugging, test-driven work, checking before calling something done. |
 | Grill me | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/productivity/grill-me`) | See repo | A plan has many open decisions and you want them settled before building. |
+| Socratic | [neurofoo/agent-skills](https://github.com/neurofoo/agent-skills) (`socratic`); install the collection with `npx skills add neurofoo/agent-skills` | See repo | You want your reasoning questioned, not a plan settled: a decision, a strategy, an argument, code or not. |
 | Frontend design | Anthropic, in [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (`plugins/frontend-design`); install with `/plugin install frontend-design@claude-plugins-official` | Apache 2.0 | Building or reshaping a UI and you want a clear aesthetic direction and type choices instead of templated defaults. A light first step. |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | Apache 2.0 | Designing, critiquing, auditing or polishing a frontend. |
 | Taste | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) | See repo | A page has to look distinctive rather than generic: landing pages, portfolios, product pages. |
 | UI UX Pro Max | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | You need grounded choices: palettes, font pairings, UX guidelines, chart types, stack-specific advice. |
 
+## Skills that interview you
+
+Three of these ask the questions instead of giving answers. Pick by what needs
+the questioning:
+
+- **A plan you are about to build:** Grill me. One decision at a time, numbered,
+  with a suggested answer for each, until nothing is left open.
+- **An idea that is not yet a design:** Superpowers' brainstorming. Questions one
+  at a time to shape the idea, then a short design to agree on.
+- **Your reasoning itself:** Socratic. It clarifies the claim, probes the
+  assumptions and the evidence, follows the implications, weighs other views,
+  then steelmans the opposite case before a synthesis.
+
 ## How they fit together
 
 1. **Settle the plan.** Run Grill me on the idea, or Superpowers' brainstorming
-   and plan-writing skills, until the open decisions are answered.
+   and plan-writing skills, until the open decisions are answered. If the doubt
+   is about whether the idea is right at all, start with Socratic.
 2. **Find a direction.** For visual work, use Frontend design for a light
    steer, or Impeccable, Taste or UI UX Pro Max for a fuller one, to shape
    options, then this playbook's
@@ -46,5 +61,6 @@ the current install command.
   person to compare.
 - **Some skills run hooks at the end of a turn** (Taste runs a build check, for
   example). Expect them, and read what they report.
-- **User-invoked skills stay user-invoked.** Grill me is meant to be started by
-  the person (`/grill-me`); agents should suggest it, not start it.
+- **User-invoked skills stay user-invoked.** Grill me (`/grill-me`) and Socratic
+  (`/socratic`) are meant to be started by the person; agents should suggest
+  them, not start them.
